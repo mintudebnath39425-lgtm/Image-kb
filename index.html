@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -28,7 +29,6 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 18px; background: rgba(19, 26, 43, 0.8); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 16px; margin-bottom: 22px;
-      animation: fadeDown 0.5s ease;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
     .logo-icon {
@@ -41,28 +41,33 @@
       font-size: 0.72rem; font-weight: 700; background: rgba(16, 185, 129, 0.15);
       color: #34d399; padding: 5px 10px; border-radius: 99px; border: 1px solid rgba(16, 185, 129, 0.3);
     }
-    .hero { text-align: center; margin-bottom: 22px; animation: fadeUp 0.6s ease; }
+    .hero { text-align: center; margin-bottom: 22px; }
     .hero h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
     .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero p { color: var(--muted); font-size: 0.92rem; max-width: 560px; margin: 0 auto; }
-    .presets-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; }
-    .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 20px; }
+
+    .presets-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .presets-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .reset-link { background: none; border: none; color: #818cf8; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+    @media (min-width: 640px) { .presets { grid-template-columns: repeat(4, 1fr); } }
     .preset-btn {
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 11px 12px; border-radius: 12px; text-align: left; cursor: pointer; transition: all 0.22s ease;
+      padding: 11px 12px; border-radius: 12px; text-align: left; cursor: pointer; transition: all 0.2s ease;
     }
-    .preset-btn:hover, .preset-btn.active { border-color: #818cf8; background: rgba(99, 102, 241, 0.14); transform: translateY(-2px); }
+    .preset-btn.active { border-color: #818cf8; background: rgba(99, 102, 241, 0.2); box-shadow: 0 0 0 1px #818cf8; }
     .preset-title { font-size: 0.85rem; font-weight: 700; display: block; }
     .preset-sub { font-size: 0.72rem; color: var(--muted); }
+
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35); animation: fadeUp 0.7s ease;
+      padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
     .drop-zone {
-      border: 2px dashed rgba(129, 140, 248, 0.45); background: rgba(27, 36, 59, 0.5);
-      border-radius: 16px; padding: 30px 18px; text-align: center; cursor: pointer; transition: all 0.25s ease;
+      display: block; border: 2px dashed rgba(129, 140, 248, 0.45); background: rgba(27, 36, 59, 0.5);
+      border-radius: 16px; padding: 28px 16px; text-align: center; cursor: pointer; transition: all 0.2s ease;
     }
-    .drop-zone:hover, .drop-zone.dragover { border-color: #818cf8; background: rgba(99, 102, 241, 0.1); }
+    .drop-zone.has-file { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
     .upload-icon {
       width: 50px; height: 50px; margin: 0 auto 12px; border-radius: 14px;
       background: rgba(99, 102, 241, 0.18); display: grid; place-items: center; color: #818cf8;
@@ -70,17 +75,19 @@
     .btn-primary {
       background: var(--gradient); color: white; border: none; padding: 12px 22px; border-radius: 12px;
       font-weight: 700; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center;
-      justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35); transition: transform 0.2s ease;
+      justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
     }
-    .btn-primary:active { transform: scale(0.97); }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 18px; }
+    .file-status { margin-top: 10px; font-size: 0.82rem; color: #34d399; font-weight: 700; }
+
+    .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
     .control-box { background: var(--surface-2); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
     .control-box label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
     .control-box input, .control-box select {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; font-weight: 600; outline: none;
     }
-    .result-area { display: none; margin-top: 22px; border-top: 1px solid var(--border); padding-top: 20px; animation: fadeUp 0.4s ease; }
+
+    .result-area { display: none; margin-top: 22px; border-top: 1px solid var(--border); padding-top: 20px; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .stat-card { background: var(--surface-2); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
     .stat-card small { color: var(--muted); font-size: 0.75rem; display: block; }
@@ -89,7 +96,7 @@
     .preview-wrap { background: var(--bg); border-radius: 14px; padding: 12px; text-align: center; border: 1px solid var(--border); margin-bottom: 16px; }
     .preview-wrap img { max-width: 100%; max-height: 260px; border-radius: 8px; object-fit: contain; }
     .btn-download {
-      width: 100%; background: #10b981; color: #052e16; padding: 13px 20px; border-radius: 12px;
+      width: 100%; background: #10b981; color: #052e16; padding: 14px 20px; border-radius: 12px;
       font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center;
       gap: 8px; text-decoration: none; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
     }
@@ -97,8 +104,6 @@
     .guide h2 { font-size: 1.05rem; margin-bottom: 10px; color: #c7d2fe; }
     .guide ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; }
     footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 24px 0 10px; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
@@ -122,9 +127,12 @@
       <p>SSC, Railway, PAN Card, Passport & Meesho/Amazon प्रोडक्ट फ़ोटो को 1 क्लिक में सही KB और साइज़ में बदलें।</p>
     </section>
 
-    <div class="presets-label">⚡ 1-Click Smart Presets (चुनें):</div>
+    <div class="presets-header">
+      <span class="presets-label">⚡ 1-Click Smart Presets (चुनें):</span>
+      <button type="button" class="reset-link" onclick="resetPreset()">🔄 Custom / Clear</button>
+    </div>
     <div class="presets">
-      <button type="button" class="preset-btn active" onclick="applyPreset(45, 350, 450, this)">
+      <button type="button" class="preset-btn" onclick="applyPreset(45, 350, 450, this)">
         <span class="preset-title">🎓 SSC / Exam Photo</span>
         <span class="preset-sub">20KB–50KB • 350×450 px</span>
       </button>
@@ -143,7 +151,7 @@
     </div>
 
     <div class="card">
-      <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <label for="fileInput" class="drop-zone" id="dropZone">
         <div class="upload-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -153,12 +161,14 @@
         </div>
         <h3 style="font-size:1.05rem; margin-bottom:4px;">Select Photo / फ़ोटो चुनें</h3>
         <p style="font-size:0.8rem; color:var(--muted); margin-bottom:14px;">JPG, PNG, or WEBP • फ़ोटो आपके फ़ोन में ही सुरक्षित रहती है</p>
-        <button type="button" class="btn-primary">📁 Choose Image</button>
-        <input type="file" id="fileInput" accept="image/*" style="display:none;" />
-      </div>
+        <span class="btn-primary">📁 Choose Image</span>
+        <div class="file-status" id="fileStatus"></div>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" style="position:absolute; left:-9999px;" />
 
       <div class="controls">
         <div class="control-box">
           <label for="targetKB">Target Max Size (KB)</label>
-          <input type="number" id="targetKB" value="45" min="5" max="2000" />
-        </div>
+          <input type="number" id="targetKB" value="50" min="5" max="2000" />
+  </div>
+  
